@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>GB Barbería — Reserva Online</title>
+  <meta name="description" content="Reservá tu turno en GB Barbería fácil y rápido."/>
+  <meta name="theme-color" content="#0a0a0a"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div id="toast-cnt"></div>
+<div class="noise-overlay"></div>
+
+<!-- LANDING PAGE -->
+<div class="landing" id="landing">
+  <div class="landing-bg"></div>
+  <div class="landing-content">
+    <div class="landing-logo">GB<span>.</span></div>
+    <h1 class="landing-title">Gastón Boledi</h1>
+    <p class="landing-place">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      San Nicolás de los Arroyos, Buenos Aires
+    </p>
+    <div class="landing-social" style="display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center;">
+      <a href="https://www.instagram.com/gb_barberia_/" target="_blank" class="social-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @gb_barberia_
+      </a>
+      <a href="https://www.instagram.com/toti_boledi/?hl=es-la" target="_blank" class="social-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @toti_boledi
+      </a>
+    </div>
+
+
+    <button class="btn-reservar-landing" onclick="enterApp()">
+      Reservar turno
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    
+    <div class="cancel-link" style="margin-bottom: 20px;">
+      <button class="btn-text" onclick="openCancel()" style="font-size: 14px;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Cancelar un turno existente
+      </button>
+    </div>
+
+    <div class="landing-admin">
+      <button class="btn-text" onclick="openAdmin()" style="color:var(--text-3);font-size:12px">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        Acceso barbero
+      </button>
+    </div>
+  </div>
+  <div style="position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; z-index: 10; opacity: 0.6;">
+    <a href="https://www.godreamai.com/" target="_blank" style="text-decoration: none; font-size: 11px; color: var(--text-3); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.2s;">
+      Potenciado por <img src="public/logoGoD.png" alt="gdai" style="height: 18px; filter: invert(1); opacity: 0.8; object-fit: contain;">
+    </a>
+  </div>
+</div>
+
+<!-- STEP BAR -->
+<div class="step-bar" id="step-bar" style="display:none">
+  <div class="step-item active" data-step="1">
+    <div class="step-dot"><span>1</span></div>
+    <div class="step-label">Servicio</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step-item" data-step="2">
+    <div class="step-dot"><span>2</span></div>
+    <div class="step-label">Fecha</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step-item" data-step="3">
+    <div class="step-dot"><span>3</span></div>
+    <div class="step-label">Horario</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step-item" data-step="4">
+    <div class="step-dot"><span>4</span></div>
+    <div class="step-label">Confirmar</div>
+  </div>
+</div>
+
+<main class="app-wrapper" style="display:none">
+  <header class="t-header">
+    <div class="logo-lockup">
+      <div class="logo">GB<span>.</span></div>
+      <div class="logo-sub">Barbería</div>
+    </div>
+    <div class="header-right">
+      <div class="badge-status">
+        <span class="dot pulse" id="status-dot"></span>
+        <span id="status-txt">Cargando...</span>
+      </div>
+      <button class="btn-admin-icon" onclick="openAdmin()" aria-label="Administración">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="booking-flow">
+
+    <!-- STEP 1: SERVICIO -->
+    <section class="flow-step active" id="step-1">
+      <div class="step-header">
+        <h2 class="step-title">¿Qué querés hoy?</h2>
+        <p class="step-subtitle">Elegí el servicio que necesitás</p>
+      </div>
+      <div class="loading-state" id="srv-loading">
+        <div class="skeleton-srv"></div><div class="skeleton-srv"></div>
+        <div class="skeleton-srv"></div><div class="skeleton-srv"></div>
+      </div>
+      <div class="srv-grid" id="srv-grid" style="display:none"></div>
+      <div class="step-actions two-col">
+        <button class="btn-secondary" onclick="exitApp()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver
+        </button>
+        <button class="btn-primary" onclick="goToStep(2)" id="btn-s1" disabled>
+          Elegir fecha <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: FECHA -->
+    <section class="flow-step" id="step-2">
+      <div class="step-header">
+        <h2 class="step-title">¿Qué día venís?</h2>
+        <p class="step-subtitle">Próximas 2 semanas disponibles</p>
+      </div>
+      <div class="date-grid" id="date-picker-ui"></div>
+      <div class="step-actions two-col">
+        <button class="btn-secondary" onclick="goToStep(1)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver
+        </button>
+        <button class="btn-primary" onclick="goToStep(3)" id="btn-s2">
+          Ver horarios <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: HORARIO -->
+    <section class="flow-step" id="step-3">
+      <div class="step-header">
+        <h2 class="step-title">¿A qué hora?</h2>
+        <p class="step-subtitle" id="step3-label">Horarios disponibles</p>
+      </div>
+      <div class="loading-state" id="slots-loading" style="display:none">
+        <div style="text-align:center;padding:40px;color:var(--text-2)">
+          <div class="spinner"></div>
+          <p style="margin-top:12px;font-size:14px">Verificando disponibilidad...</p>
+        </div>
+      </div>
+      <div class="time-matrix" id="time-grid"></div>
+      <div class="step-actions two-col">
+        <button class="btn-secondary" onclick="goToStep(2)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver
+        </button>
+        <button class="btn-primary" onclick="goToStep(4)" id="btn-s3" disabled>
+          Confirmar datos <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 4: CONFIRMAR -->
+    <section class="flow-step" id="step-4">
+      <div class="step-header">
+        <h2 class="step-title">Casi listo</h2>
+        <p class="step-subtitle">Revisá tu reserva y dejanos tus datos</p>
+      </div>
+      <div class="booking-summary" id="booking-summary"></div>
+      <div class="form-section">
+        <div class="input-group">
+          <label class="input-label">Nombre completo <span class="req">*</span></label>
+          <input class="glass-input" type="text" id="b-nombre" placeholder="Ej: Juan García" autocomplete="name"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label">WhatsApp <span class="req">*</span></label>
+          <div class="input-with-prefix">
+            <span class="input-prefix">🇦🇷 +54</span>
+            <input class="glass-input no-left-radius" type="tel" id="b-tel" placeholder="11 1234-5678" autocomplete="tel"/>
+          </div>
+          <span class="input-hint">Se usa para enviarte confirmación y recordatorio</span>
+        </div>
+        <div class="input-group">
+          <label class="input-label">¿Alguna aclaración? <span style="color:var(--text-2);font-weight:400">(opcional)</span></label>
+          <input class="glass-input" type="text" id="b-nota" placeholder="Ej: Primera vez, pelo largo..."/>
+        </div>
+      </div>
+      <div class="notif-opt" id="notif-opt">
+        <div class="notif-icon">🔔</div>
+        <div class="notif-text">
+          <strong>Recordatorio automático</strong>
+          <span>Te avisamos 24hs antes por el navegador</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notif-toggle" checked/>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="step-actions two-col">
+        <button class="btn-secondary" onclick="goToStep(3)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver
+        </button>
+        <button class="btn-primary btn-gold" onclick="confirmarTurno()" id="btn-confirmar">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Reservar turno
+        </button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ── MODALES ── -->
+
+<!-- SUCCESS -->
+<div class="overlay" id="success-modal" style="display:none">
+  <div class="bento-modal">
+    <div class="modal-icon success-icon">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>¡Turno Reservado!</h3>
+    <p>Guardá tu PIN — lo necesitás para cancelar si algo surge.</p>
+    <div class="pin-display">
+      <span>PIN de cancelación</span>
+      <div class="pin-digits" id="success-pin-digits"></div>
+    </div>
+    <div class="success-summary" id="success-summary"></div>
+    <button class="btn-wa" onclick="sendWhatsApp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar confirmación por WhatsApp
+    </button>
+    <button class="btn-secondary" style="width: 100%; margin-bottom: 14px;" onclick="addToCalendar()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Agendar en Google Calendar
+    </button>
+    <button class="btn-done" onclick="closeSuccess()">Ya guardé el PIN — Cerrar</button>
+  </div>
+</div>
+
+<!-- CANCEL -->
+<div class="overlay" id="cancel-overlay" style="display:none">
+  <div class="bento-modal">
+    <button class="modal-close" onclick="closeOverlay('cancel-overlay')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon cancel-icon">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+    </div>
+    <h3>Cancelar Turno</h3>
+    <p>Ingresá el PIN de 4 caracteres que recibiste al reservar.</p>
+    <input type="text" id="cancel-pin" class="glass-input pin-input" placeholder="XXXX" maxlength="4" autocomplete="off" oninput="this.value=this.value.toUpperCase()"/>
+    <button class="btn-primary btn-danger" style="width:100%;margin-top:8px" onclick="cancelarConPin()">Confirmar cancelación</button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="overlay" id="admin-overlay" style="display:none">
+  <div class="bento-modal" id="admin-login">
+    <button class="modal-close" onclick="closeOverlay('admin-overlay')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-icon admin-icon">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+    </div>
+    <h3>Acceso Barbero</h3>
+    <p>Ingresá tu clave de acceso</p>
+    <input type="password" id="pwd-inp" class="glass-input" placeholder="••••••"
+      onkeydown="if(event.key==='Enter')checkAdmin()" style="text-align:center;letter-spacing:4px;font-size:20px;margin-bottom:12px"/>
+    <button class="btn-primary" style="width:100%" onclick="checkAdmin()">Ingresar al panel</button>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-modal" id="admin-panel" style="display:none">
+    <div class="admin-header">
+      <div>
+        <div class="admin-logo">GB<span>.</span> <small>Admin</small></div>
+        <div class="firebase-badge" id="firebase-badge">● Conectando...</div>
+      </div>
+      <button class="modal-close static" onclick="closeAdmin()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="atab active" id="tab-agenda" onclick="setAdminTab('agenda')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda
+      </button>
+      <button class="atab" id="tab-servicios" onclick="setAdminTab('servicios')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg>
+        Servicios
+      </button>
+      <button class="atab" id="tab-horarios" onclick="setAdminTab('horarios')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Horarios
+      </button>
+      <button class="atab" id="tab-setup" onclick="setAdminTab('setup')">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+        Configuración
+      </button>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="admin-sec active" id="sec-agenda">
+      <div class="admin-date-nav">
+        <button class="btn-nav" onclick="shiftAdminDate(-1)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <input type="date" class="glass-input date-nav-input" id="adm-date" onchange="renderAdminAgenda(this.value)"/>
+        <button class="btn-nav" onclick="shiftAdminDate(1)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="agenda-stats" id="adm-stats"></div>
+      <div id="adm-agenda-list"></div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <div class="admin-sec" id="sec-servicios">
+      <div id="adm-srv-list"></div>
+      <div class="admin-add-section">
+        <h4 class="admin-section-title">Nuevo servicio</h4>
+        <div class="conf-row">
+          <input type="text" id="n-srv-nom" class="glass-input" placeholder="Descripción" style="flex:1"/>
+          <input type="text" id="n-srv-pre" class="glass-input" placeholder="Precio" style="width:110px"/>
+          <input type="text" id="n-srv-dur" class="glass-input" placeholder="Duración" style="width:90px"/>
+          <button class="btn-save" onclick="addSrv()">Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORARIOS -->
+    <div class="admin-sec" id="sec-horarios">
+      <h4 class="admin-section-title">Días de atención</h4>
+      <div id="adm-dias-list"></div>
+      <h4 class="admin-section-title" style="margin-top:24px">Horarios disponibles <small style="text-transform:none;letter-spacing:0;font-weight:400">(separados por coma)</small></h4>
+      <textarea id="adm-horarios-text" class="glass-input" style="height:90px;resize:vertical;font-family:monospace;font-size:13px"></textarea>
+      <button class="btn-save" style="margin-top:14px;width:100%" onclick="saveAdminHorarios()">Guardar configuración de horarios</button>
+    </div>
+
+    <!-- SETUP / FIREBASE -->
+    <div class="admin-sec" id="sec-setup">
+      <div class="setup-card">
+        <div class="setup-icon">🔥</div>
+        <h4>Conectar Firebase</h4>
+        <p>Para que los turnos se guarden en la nube y sean visibles desde cualquier dispositivo, conectá Firebase. Es gratis y tarda 5 minutos.</p>
+        <div class="setup-status" id="setup-status"></div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">API Key</label>
+        <input type="text" class="glass-input" id="fb-apiKey" placeholder="AIzaSy..."/>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Auth Domain</label>
+        <input type="text" class="glass-input" id="fb-authDomain" placeholder="tu-proyecto.firebaseapp.com"/>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Project ID</label>
+        <input type="text" class="glass-input" id="fb-projectId" placeholder="tu-proyecto"/>
+      </div>
+      <div class="input-group" style="margin-bottom:16px">
+        <label class="input-label">App ID</label>
+        <input type="text" class="glass-input" id="fb-appId" placeholder="1:123456789:web:abc123"/>
+      </div>
+      <button class="btn-save" style="width:100%;margin-bottom:12px" onclick="saveFirebaseConfig()">Guardar y conectar</button>
+      <button class="btn-secondary" style="width:100%;font-size:13px" onclick="openFirebaseGuide()">
+        📖 Ver guía paso a paso para obtener estas credenciales
+      </button>
+
+      <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+        <h4 class="admin-section-title">Número de WhatsApp del Barbero</h4>
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">Los clientes te enviarán la confirmación a este número.</p>
+        <div class="conf-row">
+          <input type="text" class="glass-input" id="wa-numero" placeholder="5493364022033" style="flex:1"/>
+          <button class="btn-save" onclick="saveWaNumero()">Guardar</button>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border)">
+        <h4 class="admin-section-title">Contraseña del panel admin</h4>
+        <div class="conf-row">
+          <input type="password" class="glass-input" id="new-pwd" placeholder="Nueva contraseña" style="flex:1"/>
+          <button class="btn-save" onclick="saveAdminPwd()">Cambiar</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end admin-panel -->
+</div><!-- end admin-overlay -->
+
+<!-- FIREBASE GUIDE MODAL -->
+<div class="overlay" id="guide-overlay" style="display:none">
+  <div class="bento-modal guide-modal">
+    <button class="modal-close" onclick="closeOverlay('guide-overlay')">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 style="text-align:left;margin-bottom:20px">Cómo conectar Firebase</h3>
+    <div class="guide-steps">
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div>
+          <strong>Creá una cuenta gratuita</strong>
+          <p>Entrá a <a href="https://firebase.google.com" target="_blank" class="link">firebase.google.com</a> e iniciá sesión con tu cuenta de Google.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div>
+          <strong>Creá un proyecto nuevo</strong>
+          <p>Click en "Agregar proyecto" → poné el nombre que quieras → desactivá Google Analytics → "Crear proyecto".</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div>
+          <strong>Registrá una app web</strong>
+          <p>En el panel, click en el ícono <code>&lt;/&gt;</code> → poné un nombre → click en "Registrar app".</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">4</div>
+        <div>
+          <strong>Copiá las credenciales</strong>
+          <p>Vas a ver un bloque con <code>firebaseConfig</code>. Copiá los valores de <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code> y <code>appId</code> en el formulario de acá.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">5</div>
+        <div>
+          <strong>Activá Firestore</strong>
+          <p>En el menú izquierdo → "Firestore Database" → "Crear base de datos" → Elegí "Iniciar en modo de producción" → seleccioná la región más cercana (ej: <em>us-central1</em>).</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">6</div>
+        <div>
+          <strong>Configurá las reglas de seguridad</strong>
+          <p>En Firestore → pestaña "Reglas" → reemplazá todo el contenido con el código de abajo → "Publicar".</p>
+          <pre class="code-block">rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /turnos/{id} {
+      allow read, write: if true;
+    }
+    match /config/{id} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary btn-gold" style="margin-top:20px" onclick="closeOverlay('guide-overlay')">
+      Entendido, voy a configurarlo
+    </button>
+  </div>
+</div>
+
+<script defer src="js/app.js"></script>
+</body>
+</html>
